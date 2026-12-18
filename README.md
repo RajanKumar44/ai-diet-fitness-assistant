@@ -1,4 +1,6 @@
-🌟 AI Fitness Assistant – Full-Stack AI-Powered Health & Wellness App
+# AI Diet and Fitness Assistant
+
+FastAPI and MongoDB store profiles, progress and history. The JavaScript dashboard also uses browser storage for local state.
 
 A modern full-stack AI-driven fitness assistant that helps users generate personalized diet plans, workout routines, calorie tracking, AI chat coaching, advanced fitness plans, and complete summary export (PDF).
 Built with HTML, CSS, JavaScript, FastAPI, Python, Groq API, and Chart.js, this project provides a sleek dashboard interface along with persistent user data storage.
@@ -106,15 +108,15 @@ Exportable PDF files
 
 📁 Project Structure
 
-ai-fitness-assistant/
+ai-diet-fitness-assistant/
 ├── backend/
-│   ├── app.py                   # FastAPI application
+│   ├── api.py                   # FastAPI application
 │   ├── utils/
 │   │   ├── fitness_generator.py # Diet + Workout logic
 │   │   └── pdf_exporter.py      # Summary PDF generator
 │   └── venv/                    # Virtual environment
 │
-├── frontend/
+├── AI-Fitness-Frontend/
 │   ├── index.html               # Main UI
 │   ├── style.css                # Styling
 │   ├── script.js                # Frontend logic
@@ -126,8 +128,8 @@ ai-fitness-assistant/
 ⚙️ Getting Started
 
 1. Clone the repository
-git clone <your-repo-url>
-cd ai-fitness-assistant
+git clone https://github.com/RajanKumar44/ai-diet-fitness-assistant.git
+cd ai-diet-fitness-assistant
 
 🐍 Backend Setup (FastAPI)
 2. Create virtual environment
@@ -139,11 +141,13 @@ venv\Scripts\activate           # Windows
 3. Install dependencies
 pip install -r requirements.txt
 
-4. Run the FastAPI server
-uvicorn app:app --reload --port 8000
+4. Set `MONGODB_URI` to a development database connection string in your environment. Keep credentials out of Git. Run the FastAPI server from `backend`
+uvicorn api:app --reload --port 8000
 
 
-The backend is now running at:
+Local API: http://localhost:8000. For local testing, point `API_BASE` in `AI-Fitness-Frontend/script.js` to that address.
+
+Hosted backend:
 
 🔗 https://ai-diet-fitness-assistant.onrender.com
 
@@ -156,7 +160,7 @@ The backend is now running at:
 No build tools required.
 Simply open:
 
-frontend/index.html
+AI-Fitness-Frontend/index.html
 
 
 in any browser.
@@ -255,7 +259,7 @@ Motivational AI assistance
 📦 Deployment
 
 Backend:
-uvicorn app:app --host 0.0.0.0 --port 8000
+uvicorn api:app --host 0.0.0.0 --port 8000
 
 Frontend:
 
